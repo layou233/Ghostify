@@ -14,7 +14,7 @@ import com.launium.ghostify.client.util.FadingColor;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.Util;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -26,7 +26,7 @@ import java.util.TreeSet;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
 
-public class HudModuleList implements HudRenderCallback {
+public class HudModuleList implements HudElement {
     private long lastEventTime = 0;
     private final TreeSet<AbstractModule> moduleSet = new TreeSet<>();
     private final Smooth animatedStartingY = new Smooth(52, 52);
@@ -42,7 +42,7 @@ public class HudModuleList implements HudRenderCallback {
     }
 
     @Override
-    public void onHudRender(GuiGraphics context, DeltaTracker deltaTracker) {
+    public void render(GuiGraphics context, DeltaTracker deltaTracker) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null) return;
         long now = Util.getMillis();

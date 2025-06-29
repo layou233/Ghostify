@@ -7,13 +7,12 @@
   "client": [
     "AccessAbstractContainerScreen",
     "AccessFont",
-    "AccessGuiGraphics",
     "AccessKeyMapping",
     "MixinAbstractContainerScreen",
     "MixinCamera",
     "MixinClientCommonPacketListenerImpl",
     "MixinClientPacketListener",
-    "MixinFogRenderer",
+    "MixinLavaFogEnvironment",
     "MixinMinecraft",
     "MixinPlayerGameMode",
     "MixinScreenEffectRenderer"
