@@ -1,4 +1,5 @@
-#version 150
+#version 330
+#extension GL_ARB_separate_shader_objects : require
 
 layout(std140) uniform u {
     vec4 u_Rect;
@@ -14,9 +15,9 @@ layout(std140) uniform u {
 #define u_rectCenter u_Rect.xy // center of rectangle, (x, y)
 #define u_rectSize u_Rect.zw // size of rectangle, (width, height)
 
-in vec2 f_Position;
+layout(location = 0) in vec2 f_Position;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 /**
   * Signed Distance Function for a rounded rectangle

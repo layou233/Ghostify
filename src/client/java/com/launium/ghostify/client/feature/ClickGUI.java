@@ -13,7 +13,7 @@ public class ClickGUI implements ClientTickEvents.StartTick {
     public static final ClickGUI INSTANCE = new ClickGUI();
 
     private static final KeyMapping CLICK_GUI_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.show_click_gui", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.show_click_gui", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), GhostifyClient.KEY_CATEGORY)
     );
 
     @Override

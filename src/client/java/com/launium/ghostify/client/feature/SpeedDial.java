@@ -21,7 +21,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jspecify.annotations.NonNull;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Objects;
 
@@ -29,25 +28,25 @@ public class SpeedDial implements ClientTickEvents.StartTick, ScreenEvents.Befor
     public static final SpeedDial INSTANCE = new SpeedDial();
 
     private static final KeyMapping SPEED_DIAL_UP_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.speed_dial_up", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UP, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.speed_dial_up", InputConstants.Type.KEYBOARD, InputConstants.KEY_UP, GhostifyClient.KEY_CATEGORY)
     );
     private static final KeyMapping SPEED_DIAL_PAGE_UP_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.speed_dial_page_up", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_PAGE_UP, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.speed_dial_page_up", InputConstants.Type.KEYBOARD, InputConstants.KEY_PAGEUP, GhostifyClient.KEY_CATEGORY)
     );
     private static final KeyMapping SPEED_DIAL_DOWN_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.speed_dial_down", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_DOWN, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.speed_dial_down", InputConstants.Type.KEYBOARD, InputConstants.KEY_DOWN, GhostifyClient.KEY_CATEGORY)
     );
     private static final KeyMapping SPEED_DIAL_PAGE_DOWN_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.speed_dial_page_down", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_PAGE_DOWN, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.speed_dial_page_down", InputConstants.Type.KEYBOARD, InputConstants.KEY_PAGEDOWN, GhostifyClient.KEY_CATEGORY)
     );
     private static final KeyMapping SPEED_DIAL_LEFT_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.speed_dial_left", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.speed_dial_left", InputConstants.Type.KEYBOARD, InputConstants.KEY_LEFT, GhostifyClient.KEY_CATEGORY)
     );
     private static final KeyMapping SPEED_DIAL_RIGHT_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.speed_dial_right", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.speed_dial_right", InputConstants.Type.KEYBOARD, InputConstants.KEY_RIGHT, GhostifyClient.KEY_CATEGORY)
     );
     private static final KeyMapping SPEED_DIAL_STAR = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.speed_dial_star", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_ENTER, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.speed_dial_star", InputConstants.Type.KEYBOARD, InputConstants.KEY_RETURN, GhostifyClient.KEY_CATEGORY)
     );
 
     private NavigationSpinner focusedNav;

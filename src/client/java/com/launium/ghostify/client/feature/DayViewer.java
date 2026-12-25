@@ -9,12 +9,11 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 public class DayViewer extends AbstractModule implements ClientTickEvents.StartTick {
     public static final DayViewer INSTANCE = new DayViewer();
     private static final KeyMapping DAY_VIEWER_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.switch_day_viewer", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F8, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.switch_day_viewer", InputConstants.Type.KEYBOARD, InputConstants.KEY_F8, GhostifyClient.KEY_CATEGORY)
     );
 
     private long day = -1;

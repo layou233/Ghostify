@@ -5,7 +5,7 @@ buildscript {
 }
 
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.16-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.17.21'
     id 'maven-publish'
 }
 
@@ -64,7 +64,7 @@ dependencies {
     api "com.terraformersmc:modmenu:${project.modmenu_version}"
 
     // for compat
-    compileOnly "maven.modrinth:skyblocker-liap:v6.5.3-alpha.2+26.2"
+    compileOnly "maven.modrinth:skyblocker-liap:v6.12.0-beta.3+26.3"
 
     compileOnly("org.projectlombok:lombok:1.18.+")
     annotationProcessor("org.projectlombok:lombok:1.18.+")

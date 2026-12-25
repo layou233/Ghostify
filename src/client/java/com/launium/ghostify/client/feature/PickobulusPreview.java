@@ -29,12 +29,11 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 public class PickobulusPreview extends AbstractModule implements LevelRenderEvents.CollectSubmits, LevelRenderEvents.BeforeGizmos, ClientTickEvents.EndTick, SimpleChatEventHandler.NonOverlay {
     public static final PickobulusPreview INSTANCE = new PickobulusPreview();
     private static final KeyMapping PICKOBULUS_PREVIEW_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.switch_pickobulus_preview", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_X, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.switch_pickobulus_preview", InputConstants.Type.KEYBOARD, InputConstants.KEY_X, GhostifyClient.KEY_CATEGORY)
     );
 
     private boolean isEnabled = false;
