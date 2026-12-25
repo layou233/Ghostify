@@ -5,6 +5,7 @@ import com.launium.ghostify.client.ui.clickgui.fubuki.list.ListView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 
+import java.net.URI;
 import java.util.List;
 
 public class GeneralPage extends AbstractPage {
@@ -15,11 +16,11 @@ public class GeneralPage extends AbstractPage {
                     ConfigManager.GENERAL.markAsChanged();
                 }),
                 new ModuleItemView(client, "Press \"Speed Dial - Right\" key in game to open the speed dial menu.", "Open Abiphone once to sync your contact data. Click here for more info (W.I.P).",
-                        () -> ConfirmLinkScreen.confirmLinkNow(client.gui.screen(), "https://launium.com/doc/Ghostify/SpeedDial", true)),
+                        () -> ConfirmLinkScreen.confirmLinkNow(client.gui.screen(), URI.create("https://launium.com/doc/Ghostify/SpeedDial"), true)),
                 new ModuleItemView(client, "More to come!", "This is a technical preview. Keep tuned to our updates!",
                         () -> {}),
                 new ModuleItemView(client, "Click to buy us a cup of tea (Afdian)", "Cute cutie, give me money. >-<",
-                        () -> ConfirmLinkScreen.confirmLinkNow(client.gui.screen(), "https://afdian.com/a/launium", true))
+                        () -> ConfirmLinkScreen.confirmLinkNow(client.gui.screen(), URI.create("https://afdian.com/a/launium"), true))
         ), 4F, LAYER_DEPTH + 1));
     }
 }

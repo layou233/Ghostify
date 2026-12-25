@@ -8,13 +8,12 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 public class CameraNoClip extends AbstractModule implements ClientTickEvents.StartTick {
     public static final CameraNoClip INSTANCE = new CameraNoClip();
 
     private static final KeyMapping CAMERA_NO_CLIP_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.switch_camera_no_clip", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F7, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.switch_camera_no_clip", InputConstants.Type.KEYBOARD, InputConstants.KEY_F7, GhostifyClient.KEY_CATEGORY)
     );
     public boolean isEnabled = false;
 

@@ -17,7 +17,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.inventory.ContainerInput;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Arrays;
 import java.util.Objects;
@@ -27,7 +26,7 @@ public class HarpBot extends AbstractModule implements ClientTickEvents.StartTic
     public static float delayMultiplierMin = 0.6F;
     public static float delayMultiplierMax = 0.63F;
     private static final KeyMapping HARP_BOT_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.switch_harp_bot", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.switch_harp_bot", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), GhostifyClient.KEY_CATEGORY)
     );
 
     private final RandomSource random = RandomSource.create();
@@ -89,7 +88,7 @@ public class HarpBot extends AbstractModule implements ClientTickEvents.StartTic
                                 if (INSTANCE.isActive) {
                                     //GhostifyClient.LOGGER.info("Clicking on {}", slotToClick);
                                     client.gameMode.handleContainerInput(containerScreen.getMenu().containerId,
-                                            slotToClick, GLFW.GLFW_MOUSE_BUTTON_3, ContainerInput.CLONE, // use middle-click
+                                            slotToClick, InputConstants.MOUSE_BUTTON_MIDDLE, ContainerInput.CLONE, // use middle-click
                                             client.player);
                                 }
                             }

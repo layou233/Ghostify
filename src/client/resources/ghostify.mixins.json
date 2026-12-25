@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "AccessFont",
+    "AccessPictureInPictureRenderer",
     "AccessKeyMapping",
     "MixinAbstractContainerScreen",
     "MixinCamera",
@@ -17,8 +18,7 @@
     "MixinPlayer",
     "MixinPlayerGameMode",
     "MixinScreenEffectRenderer",
-    "MixinToggleKeyMapping",
-    "skyblocker.MixinGlowRenderer"
+    "MixinToggleKeyMapping"
   ],
   "injectors": {
     "defaultRequire": 1
