@@ -18,7 +18,8 @@
     "MixinPlayer",
     "MixinPlayerGameMode",
     "MixinScreenEffectRenderer",
-    "MixinToggleKeyMapping"
+    "MixinToggleKeyMapping",
+    "skyblocker.MixinMobGlow"
   ],
   "injectors": {
     "defaultRequire": 1

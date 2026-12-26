@@ -84,7 +84,7 @@ public class RoundRectRenderer extends PictureInPictureRenderer<RoundRectRendere
                 () -> "Ghostify Rounded Rectangle Vertices", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer());
         RenderSystem.AutoStorageIndexBuffer indexStorage = RenderSystem.getSequentialBuffer(mesh.drawState().primitiveTopology());
         GpuBuffer indexBuffer = indexStorage.getBuffer(mesh.drawState().indexCount());
-        var target = (AccessPictureInPictureRenderer) this;
+        AccessPictureInPictureRenderer target = (AccessPictureInPictureRenderer) this;
         try (
                 byteBufferBuilder;
                 mesh;
