@@ -19,6 +19,7 @@
     "MixinPlayerGameMode",
     "MixinScreenEffectRenderer",
     "MixinToggleKeyMapping",
+    "skyblocker.MixinArmorStandRenderer",
     "skyblocker.MixinMobGlow"
   ],
   "injectors": {
