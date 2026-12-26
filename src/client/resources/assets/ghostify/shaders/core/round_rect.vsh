@@ -1,4 +1,4 @@
-#version 330
+#version 150
 #extension GL_ARB_separate_shader_objects : require
 
 #include <minecraft:dynamictransforms.glsl>
