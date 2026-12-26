@@ -18,7 +18,6 @@ import net.minecraft.util.Util;
 import net.minecraft.world.level.levelgen.BitRandomSource;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
@@ -55,7 +54,7 @@ public class AutoClicker extends AbstractModule implements ClientTickEvents.Star
 
     //private static final AutoClickerContainer autoClickerContainer = new AutoClickerContainer();
     private static final KeyMapping SWITCH_AUTO_CLICKER_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.switch_auto_clicker", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_ALT, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.switch_auto_clicker", InputConstants.Type.KEYBOARD, InputConstants.KEY_RALT, GhostifyClient.KEY_CATEGORY)
     );
 
     public boolean isEnabled = false;

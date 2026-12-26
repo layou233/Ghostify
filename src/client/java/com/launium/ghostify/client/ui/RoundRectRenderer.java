@@ -1,20 +1,22 @@
 package com.launium.ghostify.client.ui;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.launium.ghostify.client.mixin.AccessPictureInPictureRenderer;
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.buffers.Std140SizeCalculator;
-import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import lombok.EqualsAndHashCode;
 import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
-import net.minecraft.client.renderer.DynamicUniformStorage;
+import net.minecraft.client.renderer.DynamicGpuDataStorage;
+import net.minecraft.client.renderer.DynamicGpuDataStorageMapped;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 import net.minecraft.util.ARGB;
@@ -67,7 +69,7 @@ public class RoundRectRenderer extends PictureInPictureRenderer<RoundRectRendere
                 new Vector3f(),
                 new Matrix4f()
         );
-        GpuBufferSlice myUniformBuffer = Uniform.STORAGE.writeUniform(buffer -> {
+        GpuBufferSlice myUniformBuffer = Uniform.STORAGE.writeData(buffer -> {
             Std140Builder.intoBuffer(buffer)
                     .putVec4(state.subpixelX * state.scale + width * 0.5F, state.subpixelY * state.scale + height * 0.5F, state.extentX * state.scale, state.extentY * state.scale) // u_Rect
                     .putVec4(state.radiusRB * state.scale, state.radiusRT * state.scale, state.radiusLB * state.scale, state.radiusLT * state.scale) // u_Radii
@@ -82,21 +84,20 @@ public class RoundRectRenderer extends PictureInPictureRenderer<RoundRectRendere
                 () -> "Ghostify Rounded Rectangle Vertices", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer());
         RenderSystem.AutoStorageIndexBuffer indexStorage = RenderSystem.getSequentialBuffer(mesh.drawState().primitiveTopology());
         GpuBuffer indexBuffer = indexStorage.getBuffer(mesh.drawState().indexCount());
-        // During PIP renderToTexture the output overrides point at this renderer's off-screen
-        // color/depth texture (set by PictureInPictureRenderer#prepare), so render straight into them.
+        AccessPictureInPictureRenderer target = (AccessPictureInPictureRenderer) this;
         try (
                 byteBufferBuilder;
                 mesh;
                 vertexBuffer;
                 RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
                         () -> "Ghostify Rounded Rectangle Render Pass",
-                        RenderSystem.outputColorTextureOverride,
+                        target.getTextureView(),
                         Optional.empty(),
-                        RenderSystem.outputDepthTextureOverride,
+                        target.getDepthTextureView(),
                         OptionalDouble.empty()
                 )
         ) {
-            pass.setPipeline(GhostifyRenderTypes.PIPELINE_ROUND_RECT);
+            pass.setPipeline(RenderSystem.getCompiledPipeline(GhostifyRenderTypes.PIPELINE_ROUND_RECT));
             // store scissor areas in render states may reduce texture reuse, so the render scissor is temporarily not applied
             // scissoring effect would be still applied at the screen blit stage
             RenderSystem.bindDefaultUniforms(pass);
@@ -228,8 +229,8 @@ public class RoundRectRenderer extends PictureInPictureRenderer<RoundRectRendere
                 .putFloat() // u_edgeSoftness
                 .putFloat() // u_shadowSoftness
                 .get();
-        private static final DynamicUniformStorage<DynamicUniformStorage.DynamicUniform> STORAGE =
-                new DynamicUniformStorage<>("Ghostify Rounded Rectangle UBO", SIZE, 4);
+        private static final DynamicGpuDataStorage<DynamicGpuDataStorage.DynamicGpuData> STORAGE =
+                new DynamicGpuDataStorageMapped<>("Ghostify Rounded Rectangle UBO", SIZE, GpuBuffer.USAGE_UNIFORM, 4);
 
         public static void clear() {
             STORAGE.endFrame();
