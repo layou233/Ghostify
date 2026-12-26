@@ -10,13 +10,12 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Inventory;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 public class GhostPickaxe extends AbstractModule implements ClientTickEvents.StartTick {
     public static final GhostPickaxe INSTANCE = new GhostPickaxe();
 
     private static final KeyMapping GHOST_PICKAXE_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.ghostify.ghost_pickaxe", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, GhostifyClient.KEY_CATEGORY)
+            new KeyMapping("key.ghostify.ghost_pickaxe", InputConstants.Type.KEYBOARD, InputConstants.KEY_G, GhostifyClient.KEY_CATEGORY)
     );
 
     private static int lastSlot = -1;
